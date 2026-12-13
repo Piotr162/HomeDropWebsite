@@ -1,0 +1,597 @@
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) 120px minmax(0, 300px);
+  align-items: center;
+}
+
+/* ------------------------------------------------------------------ PC window */
+.demo-pc {
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid #353a43;
+  box-shadow: 0 30px 70px rgb(0 0 0 / 45%);
+  overflow: hidden;
+}
+
+.demo-pc-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1c1f25;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3a3f48;
+}
+
+.demo-pc-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.demo-status {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.demo-status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+  transition: background 0.3s;
+}
+
+.demo-status.off::before {
+  background: #ff6b6b;
+  box-shadow: 0 0 8px #ff6b6b;
+}
+
+.demo-pc-body {
+  padding: 22px;
+  min-height: 250px;
+}
+
+.demo-form {
+  display: grid;
+  gap: 12px;
+}
+
+.demo-form label {
+  font-weight: 650;
+}
+
+.demo-form textarea {
+  width: 100%;
+  resize: none;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.5;
+}
+
+.demo-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(91 140 255 / 25%);
+}
+
+.demo-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.demo-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.demo-btn {
+  padding: 9px 18px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: #0b0d10;
+  font: inherit;
+  font-weight: 650;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.15s;
+}
+
+.demo-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.demo-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.demo-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.demo-btn.small {
+  padding: 5px 12px;
+  font-size: 0.8rem;
+}
+
+.demo-btn.ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.demo-btn.danger {
+  background: transparent;
+  border-color: rgb(255 107 107 / 50%);
+  color: #ff8a8a;
+}
+
+/* file */
+.demo-file {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.demo-file span {
+  display: grid;
+}
+
+.demo-file small {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-file-icon {
+  font-size: 1.6rem;
+}
+
+.demo-progress {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.demo-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+.demo-progress.dropped span {
+  background: #a0606a;
+  animation: none;
+}
+
+.demo-progress.done span {
+  background: var(--ok);
+  animation: none;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* terminal */
+.demo-term {
+  min-height: 150px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #07080a;
+  border: 1px solid var(--border);
+  font: 0.86rem/1.7 var(--mono);
+  color: #b9c6dc;
+}
+
+.demo-term .cmd {
+  color: var(--text);
+}
+
+.demo-term .good {
+  color: var(--ok);
+}
+
+.demo-term > div {
+  animation: line-in 0.25s ease-out;
+}
+
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--text);
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+/* ------------------------------------------------------------------ link between devices */
+.demo-link {
+  position: relative;
+  height: 60px;
+  display: grid;
+  place-items: center;
+}
+
+.demo-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 14px);
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.demo-link.busy .demo-line {
+  opacity: 1;
+  animation: flow 0.6s linear infinite;
+}
+
+.demo-link.broken .demo-line {
+  background: repeating-linear-gradient(90deg, #ff6b6b 0 8px, transparent 8px 22px);
+  opacity: 0.8;
+}
+
+@keyframes flow {
+  to {
+    background-position: 14px 0;
+  }
+}
+
+.demo-lock {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  z-index: 1;
+}
+
+.demo-link.broken .demo-lock {
+  color: #ff6b6b;
+  border-color: #ff6b6b;
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+.demo-packet {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 12px 4px var(--accent),
+    0 0 30px 8px rgb(91 140 255 / 50%);
+  animation: fly 0.65s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+  z-index: 2;
+}
+
+@keyframes fly {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    left: calc(100% - 14px);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ phone */
+.demo-phone {
+  width: 100%;
+  max-width: 300px;
+  justify-self: center;
+  padding: 8px;
+  border-radius: 36px;
+  background: #050608;
+  border: 2px solid #3a3f48;
+  box-shadow: 0 30px 60px rgb(0 0 0 / 55%);
+}
+
+.demo-phone-screen {
+  height: 410px;
+  border-radius: 28px;
+  background: var(--bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-statusbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 20px 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.demo-app-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+
+.demo-phone-body {
+  flex: 1;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.demo-empty {
+  height: 100%;
+  min-height: 200px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+  padding: 0 12px;
+}
+
+.demo-empty.light {
+  min-height: 0;
+  color: rgb(255 255 255 / 55%);
+  margin-top: 40px;
+}
+
+.demo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.demo-item {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.demo-item .demo-progress {
+  width: 100%;
+}
+
+.demo-item.ok {
+  border-color: rgb(76 194 127 / 50%);
+}
+
+.demo-item.pop {
+  animation: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+}
+
+.demo-meta {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.demo-meta.warn {
+  color: #f3d27a;
+}
+
+.demo-meta.good {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+/* lock screen (alert demo) */
+.demo-phone-screen:has(.demo-clock) {
+  background:
+    radial-gradient(circle at 30% 20%, rgb(61 123 255 / 55%), transparent 55%),
+    radial-gradient(circle at 80% 90%, rgb(31 79 196 / 60%), transparent 50%),
+    #0b1020;
+}
+
+.demo-lockscreen {
+  flex: 1;
+  padding: 26px 14px 14px;
+  text-align: center;
+}
+
+.demo-clock {
+  font-size: 3.6rem;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.demo-date {
+  color: rgb(255 255 255 / 75%);
+  font-size: 0.85rem;
+  margin-top: 6px;
+  text-transform: capitalize;
+}
+
+.demo-notif {
+  margin-top: 28px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgb(30 34 44 / 85%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(255 255 255 / 10%);
+  text-align: left;
+  font-size: 0.86rem;
+  display: grid;
+  gap: 3px;
+  animation: notif 0.6s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+.demo-notif-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-bottom: 2px;
+}
+
+.demo-notif p {
+  color: #cdd3dc;
+}
+
+@keyframes notif {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.9);
+  }
+}
+
+/* ------------------------------------------------------------------ narrow screens: stacked */
+@media (max-width: 640px) {
+  .demo-pc-bar .dots,
+  .demo-pc-bar .demo-status {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+  }
+
+  .demo-link {
+    height: 90px;
+  }
+
+  .demo-line {
+    left: 50%;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    height: auto;
+    background: repeating-linear-gradient(180deg, var(--accent) 0 8px, transparent 8px 14px);
+  }
+
+  .demo-link.broken .demo-line {
+    background: repeating-linear-gradient(180deg, #ff6b6b 0 8px, transparent 8px 22px);
+  }
+
+  @keyframes flow {
+    to {
+      background-position: 0 14px;
+    }
+  }
+
+  .demo-packet {
+    left: 50%;
+    margin-left: -7px;
+    top: 0;
+    margin-top: 0;
+    animation-name: fly-down;
+  }
+
+  @keyframes fly-down {
+    from {
+      top: 0;
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    to {
+      top: calc(100% - 14px);
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo *,
+  .demo *::before {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

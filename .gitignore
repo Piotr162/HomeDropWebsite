@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Installers are published in GitHub Releases, not committed to the repo
+src/assets/HomeDrop – materiały promocyjne/apps/
