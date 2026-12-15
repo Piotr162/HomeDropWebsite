@@ -1,51 +1,69 @@
-import type { Platform } from '../content'
+import type { FileKind, Platform } from '../releases'
 
 export interface Item {
   title: string
   text: string
 }
 
-export interface Feature extends Item {
-  icon: string
+/** Which way something crosses the line between the two devices. */
+export type Direction = 'to-phone' | 'to-pc' | 'both'
+
+export interface Crossing {
+  /** What goes across, e.g. "Files and folders". */
+  item: string
+  dir: Direction
+  text: string
 }
 
-export interface Showcase {
+export interface Scene {
   id: string
-  eyebrow: string
   title: string
   text: string
   points: string[]
   pc: string
   phone: string
+  /** The thing drawn on the line between the two screenshots. */
+  carry: string
+  dir: Direction
   code?: string
 }
 
 export interface PlatformText {
   name: string
   requirements: string
-  /** Same order as platformFiles in content.ts. */
-  files: { label: string; note: string }[]
   steps: string[]
   code?: string
 }
 
-/** Everything the page says. Each language is one object of this shape. */
+/** Everything the site says. Each language is one object of this shape. */
 export interface Content {
-  meta: { title: string; description: string }
-  nav: { features: string; demo: string; how: string; security: string; faq: string; download: string; language: string }
+  meta: { title: string; description: string; downloadsTitle: string; downloadsDescription: string }
+  nav: {
+    home: string
+    features: string
+    demo: string
+    security: string
+    beta: string
+    downloads: string
+    download: string
+    language: string
+  }
+  strip: { text: (version: string) => string; link: string }
   hero: {
-    pill: (version: string) => string
+    /** The headline is "titleA ⇄ titleB"; the arrows are the HomeDrop logo mark. */
     titleA: string
     titleB: string
     lead: string
     downloadFor: Record<Platform, string>
     otherPlatforms: string
-    badges: string[]
+    meta: (version: string) => string
+    scene: { label: string; cloud: string; direct: string; received: string; replay: string }
     pcAlt: string
     phoneAlt: string
   }
-  features: { eyebrow: string; title: string; items: Feature[] }
+  across: { title: string; lead: string; pc: string; phone: string; dirNames: Record<Direction, string>; items: Crossing[] }
   demo: {
+    /** Name of the demo, used as the label of its tabs. */
     eyebrow: string
     title: string
     lead: string
@@ -90,26 +108,50 @@ export interface Content {
       empty: string
     }
   }
-  showcases: Showcase[]
-  how: {
-    eyebrow: string
-    title: string
-    steps: Item[]
-    qrAlt: string
-    diagram: { label: string; phone: string; phoneSub: string; link: string; pc: string; pcSub: string }
-  }
-  security: { eyebrow: string; title: string; items: Item[] }
-  themes: { eyebrow: string; title: string; lead: string; labels: string[]; altPrefix: string }
-  download: {
-    eyebrow: (version: string) => string
+  scenes: { title: string; items: Scene[] }
+  how: { title: string; steps: Item[]; qrAlt: string }
+  security: { title: string; lead: string; start: string; end: string; checkpoints: Item[]; note: string }
+  beta: {
+    tag: (version: string) => string
     title: string
     lead: string
+    limitsTitle: string
+    limits: string[]
+    helpTitle: string
+    helpText: string
+    report: string
+    changes: string
+  }
+  themes: { title: string; lead: string; labels: string[]; altPrefix: string }
+  download: {
+    title: (version: string) => string
+    lead: string
     install: string
-    allReleases: string
+    allVersions: string
     qr: { title: string; text: string }
+    kinds: Record<FileKind, { label: string; note: string }>
     platforms: Record<Platform, PlatformText>
   }
-  faq: { eyebrow: string; title: string; items: { q: string; a: string }[] }
-  footer: { tagline: string }
+  downloads: {
+    title: string
+    lead: string
+    betaNote: string
+    betaLink: string
+    latest: string
+    stage: { beta: string; stable: string }
+    released: (date: string) => string
+    groups: { added: string; changed: string; fixed: string }
+    filesTitle: string
+    cols: { platform: string; file: string; size: string; sha: string }
+    get: string
+    copySha: string
+    shaCopied: string
+    verifyTitle: string
+    verifyText: string
+    verifyWindows: string
+    verifyLinux: string
+  }
+  faq: { title: string; items: { q: string; a: string }[] }
+  footer: { tagline: string; report: string }
   ui: { enlarge: string; close: string; copy: string; copied: string; onPc: string; onPhone: string }
 }

@@ -1,5 +1,8 @@
-// Data shared by every language: version, download files, screenshots.
-// The texts are in src/locales/en.ts and src/locales/pl.ts.
+// Data shared by every language. Versions and download files are in src/releases.ts;
+// the texts are in src/locales/en.ts and src/locales/pl.ts.
+import { latest, type Platform, type Release, type ReleaseFile } from './releases'
+
+export type { Platform } from './releases'
 
 const shots = import.meta.glob<string>('./assets/screens/*/*.png', {
   eager: true,
@@ -15,36 +18,30 @@ export function shot(name: string): string {
   return url
 }
 
-// ------------------------------------------------------------------ downloads
-// The installers live in GitHub Releases (GitHub Pages is meant for small files, and a release
-// keeps every version). Publish a release tagged `v${VERSION}` in this repo and attach the
-// files below with exactly these names.
-export const VERSION = '0.1.0'
+export const VERSION = latest.version
 export const REPO = 'https://github.com/Piotr162/HomeDropWebsite'
+export const ISSUES = `${REPO}/issues/new`
 
-export const downloadUrl = (file: string) => `${REPO}/releases/download/v${VERSION}/${file}`
+/** Installers live in GitHub Releases, one release per version, tagged v<version>. */
+export const downloadUrl = (release: Release, f: ReleaseFile) =>
+  `${REPO}/releases/download/v${release.version}/${f.file}`
 
-export const PLATFORMS = ['windows', 'android', 'linux'] as const
-export type Platform = (typeof PLATFORMS)[number]
+export const PLATFORMS: Platform[] = ['windows', 'android', 'linux']
 
-export interface FileInfo {
-  file: string
-  size: string
-  primary?: boolean
+export const filesFor = (platform: Platform, release: Release = latest) =>
+  release.files.filter((f) => f.platform === platform)
+
+export const primaryFile = (platform: Platform, release: Release = latest) => {
+  const files = filesFor(platform, release)
+  return files.find((f) => f.primary) ?? files[0]
 }
 
-/** Same order as `files` in each locale's platform texts. */
-export const platformFiles: Record<Platform, FileInfo[]> = {
-  windows: [
-    { file: `HomeDrop-${VERSION}-Setup.exe`, size: '8 MB', primary: true },
-    { file: `HomeDrop-${VERSION}-windows-x64.zip`, size: '12 MB' },
-  ],
-  android: [{ file: `HomeDrop-${VERSION}.apk`, size: '28 MB', primary: true }],
-  linux: [
-    { file: `homedrop_${VERSION}_amd64.deb`, size: '11 MB', primary: true },
-    { file: `homedrop-${VERSION}-linux-x86_64.tar.gz`, size: '14 MB' },
-  ],
-}
+/** 8324191 → "8.3 MB" (or "8,3 MB" in Polish). */
+export const formatSize = (bytes: number, lang: string) =>
+  `${new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(bytes / 1_000_000)} MB`
+
+export const formatDate = (iso: string, lang: string) =>
+  new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${iso}T12:00:00`))
 
 export function detectPlatform(): Platform {
   const ua = navigator.userAgent

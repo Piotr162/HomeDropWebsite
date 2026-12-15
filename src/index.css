@@ -1,19 +1,24 @@
-/* Colours taken from the HomeDrop app's dark theme and its icon gradient. */
+/* HomeDrop site: design tokens and base styles.
+   Night navy from the deep end of the app icon's gradient, instead of a generic near-black.
+   Green is used only for the connection (connected / verified, as in the app),
+   amber only for test-version information. */
 :root {
-  --bg: #0d0f13;
-  --bg-alt: #111317;
-  --surface: #1a1d22;
-  --surface-2: #22262d;
-  --text: #e8eaed;
-  --muted: #9aa1ac;
-  --border: #2b2f36;
-  --accent: #5b8cff;
+  --bg: #0b1430;
+  --bg-alt: #0f1a3c;
+  --surface: #142046;
+  --surface-2: #1b2a55;
+  --border: #26345f;
+  --text: #eef1fb;
+  --muted: #a3acc9;
+  --accent: #6b95ff;
   --accent-2: #3d7bff;
   --accent-deep: #1f4fc4;
   --ok: #4cc27f;
-  --radius: 14px;
+  --beta: #f3c969;
+  --radius: 12px;
 
   --sans: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Familjen Grotesk Variable', var(--sans);
   --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   color-scheme: dark;
@@ -44,21 +49,27 @@ h1,
 h2,
 h3 {
   margin: 0;
-  line-height: 1.15;
+  font-family: var(--display);
+  font-weight: 650;
+  line-height: 1.12;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 a {
   color: var(--accent);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 a:hover {
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 img {
@@ -71,6 +82,18 @@ img {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

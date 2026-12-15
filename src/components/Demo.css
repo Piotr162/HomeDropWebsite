@@ -8,7 +8,7 @@
 .demo-pc {
   border-radius: 12px;
   background: var(--surface);
-  border: 1px solid #353a43;
+  border: 1px solid #33437a;
   box-shadow: 0 30px 70px rgb(0 0 0 / 45%);
   overflow: hidden;
 }
@@ -18,7 +18,7 @@
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  background: #1c1f25;
+  background: #18244b;
   border-bottom: 1px solid var(--border);
   font-size: 0.82rem;
   color: var(--muted);
@@ -33,7 +33,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #3a3f48;
+  background: #34437a;
 }
 
 .demo-pc-title {
@@ -218,7 +218,7 @@
   min-height: 150px;
   padding: 14px 16px;
   border-radius: 10px;
-  background: #07080a;
+  background: #070d22;
   border: 1px solid var(--border);
   font: 0.86rem/1.7 var(--mono);
   color: #b9c6dc;
@@ -358,8 +358,8 @@
   justify-self: center;
   padding: 8px;
   border-radius: 36px;
-  background: #050608;
-  border: 2px solid #3a3f48;
+  background: #04081a;
+  border: 2px solid #34437a;
   box-shadow: 0 30px 60px rgb(0 0 0 / 55%);
 }
 
@@ -497,7 +497,7 @@
   margin-top: 28px;
   padding: 12px 14px;
   border-radius: 18px;
-  background: rgb(30 34 44 / 85%);
+  background: rgb(20 32 70 / 85%);
   backdrop-filter: blur(10px);
   border: 1px solid rgb(255 255 255 / 10%);
   text-align: left;

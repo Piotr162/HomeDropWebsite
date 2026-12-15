@@ -24,8 +24,10 @@ export function initialLang(): Lang {
   return navigator.languages.some((l) => l.toLowerCase().startsWith('pl')) ? 'pl' : 'en'
 }
 
+export type Page = 'home' | 'downloads'
+
 /** Remembers the choice and keeps the address, <html lang> and <title> in step. */
-export function applyLang(lang: Lang) {
+export function applyLang(lang: Lang, page: Page) {
   try {
     localStorage.setItem(STORAGE_KEY, lang)
   } catch {
@@ -35,12 +37,16 @@ export function applyLang(lang: Lang) {
   url.searchParams.set('lang', lang)
   history.replaceState(null, '', url)
   document.documentElement.lang = lang
-  document.title = LANGS[lang].meta.title
-  document.querySelector('meta[name="description"]')?.setAttribute('content', LANGS[lang].meta.description)
+  const meta = LANGS[lang].meta
+  document.title = page === 'home' ? meta.title : meta.downloadsTitle
+  document
+    .querySelector('meta[name="description"]')
+    ?.setAttribute('content', page === 'home' ? meta.description : meta.downloadsDescription)
 }
 
 export interface LangState {
   lang: Lang
+  page: Page
   setLang: (lang: Lang) => void
   t: Content
 }
@@ -51,6 +57,17 @@ export function useLang(): LangState {
   const value = useContext(LangContext)
   if (!value) throw new Error('useLang outside LangContext')
   return value
+}
+
+/** Links between the two pages: the home page is at ./, the versions page at ./downloads/. */
+export function useLinks() {
+  const { page } = useLang()
+  const toHome = page === 'home' ? '' : '../'
+  return {
+    home: toHome || './',
+    section: (id: string) => `${toHome}#${id}`,
+    downloads: page === 'home' ? 'downloads/' : './',
+  }
 }
 
 // ------------------------------------------------------------------ lightbox
