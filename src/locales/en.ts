@@ -235,6 +235,12 @@ export const en: Content = {
     report: 'Report a problem',
     changes: 'See what changed',
   },
+  changes: {
+    title: (v) => `What's new in ${v}`,
+    date: (d) => `Released ${d}`,
+    all: 'All changes in this version',
+    earlier: 'Earlier versions',
+  },
   themes: {
     title: 'Readable for everyone',
     lead: 'Five colour themes including high contrast and sepia, text up to 200 % of the system size, screen reader support, and WCAG 2.2 AA contrast in every tab.',
@@ -292,7 +298,8 @@ export const en: Content = {
     latest: 'Newest',
     stage: { beta: 'Test version', stable: 'Stable' },
     released: (d) => `Released ${d}`,
-    groups: { added: 'Added', changed: 'Changed', fixed: 'Fixed' },
+    notesTitle: 'What changed',
+    showOlder: (n) => `Show ${n} changes and the files`,
     filesTitle: 'Files',
     cols: { platform: 'System', file: 'Package', size: 'Size', sha: 'SHA-256' },
     get: 'Download',
@@ -325,7 +332,7 @@ export const en: Content = {
       },
       {
         q: 'How do I update to a new version?',
-        a: 'Download the new version and install it the same way as the first one. The Versions page lists what changed in each version.',
+        a: 'Install the new version over the old one, the same way as the first time. Your key, paired devices and history stay, so there is no need to pair again. The Versions page lists what changed in each version.',
       },
       {
         q: 'Is there an iPhone or macOS version?',

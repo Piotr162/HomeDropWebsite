@@ -63,7 +63,31 @@ function ReleaseEntry({ release: r, newest }: { release: Release; newest: boolea
   const { t, lang } = useLang()
   const d = t.downloads
   const notes = r.notes[lang]
-  const groups = (['added', 'changed', 'fixed'] as const).filter((g) => notes[g]?.length)
+  const count = notes.sections.reduce((n, s) => n + s.items.length, 0)
+
+  const body = (
+    <>
+      <ReleaseFiles release={r} />
+      <div className="release-notes">
+        <h3>{d.notesTitle}</h3>
+        <div className="note-groups">
+          {notes.sections.map((s) => (
+            <section key={s.title} className={`note-group ${s.kind}`}>
+              <h4>{s.title}</h4>
+              <ul>
+                {s.items.map((n) => (
+                  <li key={n.title}>
+                    <strong>{n.title}</strong>
+                    {n.text && <p>{n.text}</p>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </>
+  )
 
   return (
     <article className="release" id={`v${r.version}`} aria-labelledby={`v${r.version}-title`}>
@@ -77,64 +101,63 @@ function ReleaseEntry({ release: r, newest }: { release: Release; newest: boolea
           <time dateTime={r.date}>{d.released(formatDate(r.date, lang))}</time>
         </div>
       </header>
-
-      <div className="release-body">
-        <div className="release-notes">
-          <p className="release-summary">{notes.summary}</p>
-          {groups.map((g) => (
-            <div key={g} className="note-group">
-              <h3>{d.groups[g]}</h3>
-              <ul className="lines">
-                {notes[g]!.map((n) => (
-                  <li key={n}>{n}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="release-files">
-          <h3>{d.filesTitle}</h3>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{d.cols.platform}</th>
-                <th scope="col">{d.cols.file}</th>
-                <th scope="col">{d.cols.size}</th>
-                <th scope="col">{d.cols.sha}</th>
-                <th scope="col">
-                  <span className="sr-only">{d.get}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {r.files.map((f) => (
-                <tr key={f.file}>
-                  <td data-label={d.cols.platform}>{t.download.platforms[f.platform].name}</td>
-                  <td data-label={d.cols.file}>
-                    <span className="pkg">{t.download.kinds[f.kind].label}</span>
-                    <span className="fname">{f.file}</span>
-                  </td>
-                  <td data-label={d.cols.size} className="num">
-                    {formatSize(f.bytes, lang)}
-                  </td>
-                  <td data-label={d.cols.sha}>
-                    <span className="sha" title={f.sha256}>
-                      {f.sha256.slice(0, 12)}…
-                    </span>
-                    <CopyButton text={f.sha256} label={d.copySha} done={d.shaCopied} className="small" />
-                  </td>
-                  <td>
-                    <a className="btn btn-small" href={downloadUrl(r, f)}>
-                      {d.get}
-                    </a>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <p className="release-summary">{notes.summary}</p>
+      {newest ? (
+        body
+      ) : (
+        <details className="release-older">
+          <summary>{d.showOlder(count)}</summary>
+          {body}
+        </details>
+      )}
     </article>
+  )
+}
+
+function ReleaseFiles({ release: r }: { release: Release }) {
+  const { t, lang } = useLang()
+  const d = t.downloads
+  return (
+    <div className="release-files">
+      <h3>{d.filesTitle}</h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{d.cols.platform}</th>
+            <th scope="col">{d.cols.file}</th>
+            <th scope="col">{d.cols.size}</th>
+            <th scope="col">{d.cols.sha}</th>
+            <th scope="col">
+              <span className="sr-only">{d.get}</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {r.files.map((f) => (
+            <tr key={f.file}>
+              <td data-label={d.cols.platform}>{t.download.platforms[f.platform].name}</td>
+              <td data-label={d.cols.file}>
+                <span className="pkg">{t.download.kinds[f.kind].label}</span>
+                <span className="fname">{f.file}</span>
+              </td>
+              <td data-label={d.cols.size} className="num">
+                {formatSize(f.bytes, lang)}
+              </td>
+              <td data-label={d.cols.sha}>
+                <span className="sha" title={f.sha256}>
+                  {f.sha256.slice(0, 16)}…
+                </span>
+                <CopyButton text={f.sha256} label={d.copySha} done={d.shaCopied} className="small" />
+              </td>
+              <td>
+                <a className="btn btn-small" href={downloadUrl(r, f)}>
+                  {d.get}
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }

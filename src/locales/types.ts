@@ -122,6 +122,12 @@ export interface Content {
     report: string
     changes: string
   }
+  changes: {
+    title: (version: string) => string
+    date: (date: string) => string
+    all: string
+    earlier: string
+  }
   themes: { title: string; lead: string; labels: string[]; altPrefix: string }
   download: {
     title: (version: string) => string
@@ -140,7 +146,9 @@ export interface Content {
     latest: string
     stage: { beta: string; stable: string }
     released: (date: string) => string
-    groups: { added: string; changed: string; fixed: string }
+    notesTitle: string
+    /** Button that opens the changes and files of an older version. */
+    showOlder: (changes: number) => string
     filesTitle: string
     cols: { platform: string; file: string; size: string; sha: string }
     get: string

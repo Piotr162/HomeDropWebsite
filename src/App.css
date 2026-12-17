@@ -252,6 +252,129 @@
   background: var(--beta);
 }
 
+/* ------------------------------------------------------------------ changelog
+   Shared by "What's new" on the home page and the versions page. The colour of the dash
+   says what kind of change it is: green new, blue improved, grey fixed. */
+.change-group h3,
+.note-group h4 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.05rem;
+}
+
+.change-group h3::before,
+.note-group h4::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--kind, var(--ok));
+}
+
+.change-group.improved,
+.note-group.improved {
+  --kind: var(--accent);
+}
+
+.change-group.fixed,
+.note-group.fixed {
+  --kind: #8d97b8;
+}
+
+.change-group ul,
+.note-group ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0 0 0 28px;
+}
+
+.change-group li,
+.note-group li {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.change-group li:first-child,
+.note-group li:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.change-group strong,
+.note-group strong {
+  display: block;
+  font-weight: 600;
+}
+
+.change-group li p,
+.note-group li p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.changes {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.changes-head {
+  position: sticky;
+  top: 96px;
+}
+
+.changes-head h2 {
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+}
+
+.changes-date {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.changes-summary {
+  margin-top: 20px;
+  font-size: 1.12rem;
+}
+
+.changes-all {
+  margin-top: 24px;
+  font-weight: 600;
+}
+
+.changes-earlier {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.changes-list {
+  display: grid;
+  gap: 30px;
+}
+
+@media (max-width: 860px) {
+  .changes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .changes-head {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .change-group ul,
+  .note-group ul {
+    padding-left: 0;
+  }
+}
+
 .dir-arrow {
   flex: none;
   width: 26px;

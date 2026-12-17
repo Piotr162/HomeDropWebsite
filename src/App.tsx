@@ -10,6 +10,7 @@ import {
   detectPlatform,
   downloadUrl,
   filesFor,
+  formatDate,
   formatSize,
   primaryFile,
   themeShots,
@@ -17,7 +18,7 @@ import {
 } from './content'
 import { useLang, useLinks } from './contexts'
 import type { Scene } from './locales/types'
-import { latest } from './releases'
+import { latest, releases } from './releases'
 import './App.css'
 
 export default function App() {
@@ -30,6 +31,7 @@ export default function App() {
       <How />
       <Security />
       <Beta />
+      <Changes />
       <Themes />
       <Download />
       <Faq />
@@ -256,6 +258,61 @@ function Beta() {
               {b.changes}
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** What's new in the newest version: its highlighted changes, grouped as in the changelog. */
+function Changes() {
+  const { t, lang } = useLang()
+  const links = useLinks()
+  const c = t.changes
+  const notes = latest.notes[lang]
+  const sections = notes.sections
+    .map((s) => ({ ...s, items: s.items.filter((i) => i.highlight) }))
+    .filter((s) => s.items.length > 0)
+  const earlier = releases.slice(1)
+
+  return (
+    <section id="changes" className="section section-deep">
+      <div className="wrap changes">
+        <header className="changes-head">
+          <h2>{c.title(latest.version)}</h2>
+          <p className="changes-date">
+            <time dateTime={latest.date}>{c.date(formatDate(latest.date, lang))}</time>
+          </p>
+          <p className="changes-summary">{notes.summary}</p>
+          <p className="changes-all">
+            <a href={`${links.downloads}#v${latest.version}`}>{c.all}</a>
+          </p>
+          {earlier.length > 0 && (
+            <p className="changes-earlier">
+              {c.earlier}:{' '}
+              {earlier.map((r, i) => (
+                <span key={r.version}>
+                  {i > 0 && ', '}
+                  <a href={`${links.downloads}#v${r.version}`}>{r.version}</a>
+                </span>
+              ))}
+            </p>
+          )}
+        </header>
+        <div className="changes-list">
+          {sections.map((s) => (
+            <div key={s.title} className={`change-group ${s.kind}`}>
+              <h3>{s.title}</h3>
+              <ul>
+                {s.items.map((i) => (
+                  <li key={i.title}>
+                    <strong>{i.title}</strong>
+                    {i.text && <p>{i.text}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -237,6 +237,12 @@ export const pl: Content = {
     report: 'Zgłoś problem',
     changes: 'Zobacz, co się zmieniło',
   },
+  changes: {
+    title: (v) => `Co nowego w ${v}`,
+    date: (d) => `Wydana ${d}`,
+    all: 'Wszystkie zmiany w tej wersji',
+    earlier: 'Wcześniejsze wersje',
+  },
   themes: {
     title: 'Czytelne dla każdego',
     lead: 'Pięć motywów kolorów, w tym wysoki kontrast i sepia, tekst do 200 % rozmiaru systemowego, obsługa czytników ekranu i kontrast zgodny z WCAG 2.2 AA w każdej zakładce.',
@@ -294,7 +300,8 @@ export const pl: Content = {
     latest: 'Najnowsza',
     stage: { beta: 'Wersja testowa', stable: 'Stabilna' },
     released: (d) => `Wydana ${d}`,
-    groups: { added: 'Nowe', changed: 'Zmienione', fixed: 'Poprawione' },
+    notesTitle: 'Co się zmieniło',
+    showOlder: (n) => `Pokaż zmiany (${n}) i pliki`,
     filesTitle: 'Pliki',
     cols: { platform: 'System', file: 'Pakiet', size: 'Rozmiar', sha: 'SHA-256' },
     get: 'Pobierz',
@@ -327,7 +334,7 @@ export const pl: Content = {
       },
       {
         q: 'Jak zaktualizować do nowej wersji?',
-        a: 'Pobierz nową wersję i zainstaluj ją tak samo jak pierwszą. Na stronie Wersje jest lista zmian w każdej wersji.',
+        a: 'Zainstaluj nową wersję na starą, tak samo jak za pierwszym razem. Klucz, sparowane urządzenia i historia zostają, więc nie trzeba parować ponownie. Na stronie Wersje jest lista zmian w każdej wersji.',
       },
       {
         q: 'Czy jest wersja na iPhone’a albo macOS?',
